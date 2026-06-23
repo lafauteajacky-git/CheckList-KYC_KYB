@@ -20,9 +20,6 @@ def load_html() -> str:
     return HTML_FILE.read_text(encoding="utf-8")
 
 
-st.title("KYC / KYB")
-st.caption("Qualification du dossier & collecte documentaire")
-
 if not HTML_FILE.exists():
     st.error("Le fichier index.html est introuvable dans le depot.")
     st.stop()
