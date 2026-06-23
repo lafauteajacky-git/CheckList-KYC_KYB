@@ -342,7 +342,97 @@
   .note-box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
   .note-box ul{margin:6px 0 0;padding-left:18px}
   .note-box li{margin:5px 0}
-  .deliverable-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .deliverable-grid{display:grid;grid-template-columns:1fr;gap:12px}
+  .theme-grid{margin-top:10px}
+  .theme-card{
+    position:relative;
+    overflow:hidden;
+    padding:0;
+    border-radius:14px;
+    background:linear-gradient(180deg,#fff 0%,#fbfbfb 100%);
+    box-shadow:0 10px 22px rgba(44,52,70,.05);
+  }
+  .theme-card::before{
+    content:"";
+    position:absolute;
+    inset:0 auto 0 0;
+    width:4px;
+    background:var(--theme-accent, var(--accent));
+  }
+  .theme-head{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    padding:14px 16px 10px 18px;
+    border-bottom:1px solid var(--line-2);
+    background:var(--theme-soft, var(--panel-soft));
+  }
+  .theme-icon{
+    width:40px;
+    height:40px;
+    border-radius:12px;
+    flex:0 0 40px;
+    display:block;
+    object-fit:cover;
+    background:#fff;
+    box-shadow:inset 0 0 0 1px rgba(44,52,70,.06);
+  }
+  .theme-title{
+    min-width:0;
+  }
+  .theme-label{
+    display:block;
+    margin-bottom:4px;
+    font-size:10px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--muted);
+    font-weight:700;
+  }
+  .theme-title h5{
+    margin:0;
+    font-size:13px;
+    line-height:1.35;
+    color:var(--ink);
+    text-transform:none;
+    letter-spacing:0;
+  }
+  .theme-body{
+    padding:12px 16px 14px 18px;
+  }
+  .theme-body ul{
+    margin:0;
+    padding:0;
+    list-style:none;
+  }
+  .theme-body li{
+    position:relative;
+    margin:0;
+    padding:0 0 0 18px;
+    font-size:13px;
+    color:#4d4a45;
+  }
+  .theme-body li + li{
+    margin-top:10px;
+    padding-top:10px;
+    border-top:1px dashed var(--line);
+  }
+  .theme-body li::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:.52em;
+    width:8px;
+    height:8px;
+    border-radius:999px;
+    background:var(--theme-accent, var(--accent));
+    box-shadow:0 0 0 4px color-mix(in srgb, var(--theme-accent, var(--accent)) 18%, white);
+  }
+  .theme-info{--theme-accent:#5B86C5;--theme-soft:#EEF4FB}
+  .theme-docs{--theme-accent:#C98E46;--theme-soft:#FAF2E7}
+  .theme-controls{--theme-accent:#8B6BB1;--theme-soft:#F3ECFA}
+  .theme-sanctions{--theme-accent:#C95A4B;--theme-soft:#FBEAEA}
+  .theme-proof{--theme-accent:#5C8A55;--theme-soft:#EDF5EA}
   .source-list{display:grid;gap:12px}
   .source-item{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
   .source-tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;margin-bottom:6px}
@@ -358,7 +448,6 @@
   .foot-brand .fb-tag{font-family:var(--display);font-style:italic;color:var(--accent-dk);font-size:13px}
   @media (max-width:1100px){
     .kpi-grid{grid-template-columns:repeat(2,1fr)}
-    .deliverable-grid{grid-template-columns:1fr}
   }
   @media (max-width:980px){
     .grid3,.choice-grid{grid-template-columns:1fr}
@@ -457,7 +546,7 @@
         <div class="rcard green">
           <span class="tag">Operationalisation</span>
           <h4>Le livrable est directement actionnable</h4>
-          <p>Le resultat distingue socle minimal, complements, validations et traces a conserver.</p>
+          <p>Le resultat distingue les attentes d'identification, de connaissance relation, de pieces, de controles et de preuves.</p>
         </div>
       </div>
     </section>
@@ -749,7 +838,7 @@
             <div class="kpi-value" id="kpiTriggers">0</div>
           </div>
           <div class="kpi">
-            <div class="kpi-label">Pieces minimales</div>
+            <div class="kpi-label">Actions a couvrir</div>
             <div class="kpi-value" id="kpiDocs">0</div>
           </div>
           <div class="kpi">
@@ -770,23 +859,79 @@
           <ul id="reasoningList"></ul>
         </div>
 
-        <h5>Livrables attendus</h5>
-        <div class="deliverable-grid">
-          <div class="note-box">
-            <h5>Socle minimal</h5>
-            <ul id="coreDocs"></ul>
+        <h5>Thematiques de qualification</h5>
+        <div class="deliverable-grid theme-grid">
+          <div class="note-box theme-card theme-info">
+            <div class="theme-head">
+              <img class="theme-icon" src="theme-icons/identification.png" alt="Identification">
+              <div class="theme-title">
+                <span class="theme-label">Infos</span>
+                <h5>INFOS - Identification</h5>
+              </div>
+            </div>
+            <div class="theme-body">
+              <ul id="identificationList"></ul>
+            </div>
           </div>
-          <div class="note-box">
-            <h5>Complements et validations</h5>
-            <ul id="extraDocs"></ul>
+          <div class="note-box theme-card theme-info">
+            <div class="theme-head">
+              <img class="theme-icon" src="theme-icons/relation.png" alt="Connaissance relation">
+              <div class="theme-title">
+                <span class="theme-label">Infos</span>
+                <h5>INFOS - Connaissance relation</h5>
+              </div>
+            </div>
+            <div class="theme-body">
+              <ul id="relationList"></ul>
+            </div>
           </div>
-          <div class="note-box">
-            <h5>Points de controle</h5>
-            <ul id="controlPoints"></ul>
+          <div class="note-box theme-card theme-docs">
+            <div class="theme-head">
+              <img class="theme-icon" src="theme-icons/docs.png" alt="Pieces justificatives">
+              <div class="theme-title">
+                <span class="theme-label">Docs</span>
+                <h5>DOCS - Pieces justificatives</h5>
+              </div>
+            </div>
+            <div class="theme-body">
+              <ul id="supportingDocsList"></ul>
+            </div>
           </div>
-          <div class="note-box">
-            <h5>Traces a conserver</h5>
-            <ul id="evidencePoints"></ul>
+          <div class="note-box theme-card theme-controls">
+            <div class="theme-head">
+              <img class="theme-icon" src="theme-icons/controls.png" alt="Beneficiaire effectif et pouvoirs">
+              <div class="theme-title">
+                <span class="theme-label">Controles</span>
+                <h5>CONTROLES - Structure, pouvoirs & beneficiaire effectif</h5>
+              </div>
+            </div>
+            <div class="theme-body">
+              <ul id="controlChecksList"></ul>
+            </div>
+          </div>
+          <div class="note-box theme-card theme-sanctions">
+            <div class="theme-head">
+              <img class="theme-icon" src="theme-icons/sanctions.png" alt="Sanctions et gel des avoirs">
+              <div class="theme-title">
+                <span class="theme-label">Controles</span>
+                <h5>CONTROLES - Sanctions & gel des avoirs</h5>
+              </div>
+            </div>
+            <div class="theme-body">
+              <ul id="sanctionsList"></ul>
+            </div>
+          </div>
+          <div class="note-box theme-card theme-proof">
+            <div class="theme-head">
+              <img class="theme-icon" src="theme-icons/audit.png" alt="Audit trail">
+              <div class="theme-title">
+                <span class="theme-label">Preuves</span>
+                <h5>PREUVES - Audit trail</h5>
+              </div>
+            </div>
+            <div class="theme-body">
+              <ul id="auditTrailList"></ul>
+            </div>
           </div>
         </div>
       </div>
@@ -881,87 +1026,96 @@
     const delegation = document.getElementById("delegation").checked;
     const reviewMode = document.getElementById("reviewMode").checked;
 
-    const coreDocs = [];
-    const extraDocs = [];
-    const controlPoints = [];
-    const evidencePoints = [];
+    const identificationItems = [];
+    const relationItems = [];
+    const supportingDocs = [];
+    const controlChecks = [];
+    const sanctionsItems = [];
+    const auditTrail = [];
     const reasoning = [];
     const alerts = [];
     const triggers = [];
     let escalationCount = 0;
 
-    push(controlPoints, "Qualifier le cadre de la relation et verifier que le client entre dans le perimetre autorise.");
-    push(evidencePoints, "Conserver la date des verifications, la source des informations et la version des pieces consultees.");
+    push(relationItems, "Qualifier le cadre de la relation et verifier que le client entre dans le perimetre autorise.");
+    push(relationItems, "Documenter l'objet, la nature et la coherence economique de la relation.");
+    push(relationItems, "Verifier la coherence entre le profil du client, le produit sollicite et les flux attendus.");
+    push(sanctionsItems, "Documenter le resultat du filtrage sanctions / gel des avoirs selon votre dispositif interne.");
+    push(auditTrail, "Conserver la date des verifications, la source des informations et la version des pieces consultees.");
+    push(auditTrail, "Tracer la decision de qualification et les justifications retenues au dossier.");
 
     if (clientType === "pp") {
-      push(coreDocs, "Document officiel d'identite en cours de validite.");
-      push(coreDocs, "Informations d'etat civil et element d'adresse si requis par votre dispositif.");
+      push(identificationItems, "Identifier la personne physique : nom, prenoms, date de naissance et, si requis, adresse.");
+      push(supportingDocs, "Document officiel d'identite en cours de validite.");
+      push(supportingDocs, "Informations d'etat civil et element d'adresse si requis par votre dispositif.");
       push(reasoning, "Le client est une personne physique : le dossier repose d'abord sur la verification d'identite et la coherence de la relation.");
     }
 
     if (clientType === "pm") {
-      push(coreDocs, "Extrait de registre ou document equivalent recent.");
-      push(coreDocs, "Elements d'identification de la personne morale : denomination, forme, siege, numero et pays d'immatriculation.");
-      push(extraDocs, "Identification des representants habilites et des signataires.");
-      push(extraDocs, "Identification et verification du beneficiaire effectif lorsque necessaire.");
+      push(identificationItems, "Identifier l'entite : denomination, forme juridique, siege, numero et pays d'immatriculation.");
+      push(identificationItems, "Identifier les representants habilites, les signataires et la chaine de controle pertinente.");
+      push(supportingDocs, "Extrait de registre ou document equivalent recent.");
+      push(supportingDocs, "Elements d'identification de la personne morale : denomination, forme, siege, numero et pays d'immatriculation.");
+      push(controlChecks, "Identifier et verifier le beneficiaire effectif lorsque le cadre applicable l'exige.");
       push(reasoning, "Le client est une personne morale : le dossier doit expliquer a la fois l'identite de l'entite, qui agit et qui controle.");
     }
 
     if (clientType === "trust") {
-      push(coreDocs, "Acte constitutif ou document equivalent.");
-      push(extraDocs, "Identification du fondateur, des trustees, du protecteur le cas echeant et des beneficiaires.");
+      push(identificationItems, "Identifier le fondateur, les trustees, le protecteur le cas echeant et les beneficiaires.");
+      push(supportingDocs, "Acte constitutif ou document equivalent.");
+      push(supportingDocs, "Identification du fondateur, des trustees, du protecteur le cas echeant et des beneficiaires.");
+      push(controlChecks, "Expliciter la logique de controle et de detention de la structure equivalente.");
       push(reasoning, "La structure equivalente a un trust appelle une documentation plus narrative sur les parties prenantes et la logique de controle.");
       push(triggers, "structure equivalente");
     }
 
-    push(controlPoints, "Documenter l'objet, la nature et la coherence economique de la relation.");
-    push(controlPoints, "Verifier la coherence entre le profil du client, le produit sollicite et les flux attendus.");
-
     if (channel === "distance") {
-      push(extraDocs, "Trace du procede de verification retenu pour l'entree en relation a distance.");
-      push(controlPoints, "Verifier que le mode d'entree en relation a distance reste compatible avec vos controles internes.");
+      push(relationItems, "Justifier les conditions d'entree en relation a distance et leur compatibilite avec vos controles internes.");
+      push(supportingDocs, "Trace du procede de verification retenu pour l'entree en relation a distance.");
       push(reasoning, "L'entree a distance augmente le besoin d'expliciter la methode de verification utilisee.");
       push(triggers, "entree a distance");
     }
 
     if (country === "hors-ue") {
-      push(extraDocs, "Informations complementaires sur le pays, le registre et l'environnement documentaire.");
-      push(controlPoints, "Renforcer l'analyse de coherence lorsque le client est situe hors UE.");
+      push(identificationItems, "Completer l'identification avec les informations utiles sur le pays, le registre et l'environnement documentaire.");
+      push(supportingDocs, "Informations complementaires sur le pays, le registre et l'environnement documentaire.");
+      push(controlChecks, "Renforcer l'analyse de coherence lorsque le client est situe hors UE.");
       push(reasoning, "Un dossier hors UE appelle souvent une verification plus argumentee des sources et de la coherence documentaire.");
       push(triggers, "client hors UE");
     }
 
     if (ownership === "complexe") {
-      push(extraDocs, "Schema capitalistique ou document equivalent permettant de reconstituer la chaine de detention et de controle.");
-      push(controlPoints, "Conclure explicitement sur la personne ou les personnes physiques ultimes a documenter.");
-      push(evidencePoints, "Conserver le raisonnement ayant conduit a l'identification du beneficiaire effectif.");
+      push(supportingDocs, "Schema capitalistique ou document equivalent permettant de reconstituer la chaine de detention et de controle.");
+      push(controlChecks, "Conclure explicitement sur la personne ou les personnes physiques ultimes a documenter.");
+      push(auditTrail, "Conserver le raisonnement ayant conduit a l'identification du beneficiaire effectif.");
       push(reasoning, "Une structure complexe ne justifie pas seulement plus de pieces : elle exige surtout une conclusion explicable sur la chaine de controle.");
       push(triggers, "structure complexe");
     }
 
     if (listed === "oui") {
-      push(controlPoints, "Verifier et documenter le statut cote de l'entite et son incidence sur votre lecture du dossier.");
+      push(identificationItems, "Verifier le statut cote de l'entite et sa portee pour la lecture du dossier.");
+      push(supportingDocs, "Preuve du statut cote lorsque ce point influe sur le niveau de verification.");
       push(reasoning, "Le statut cote peut influer sur la profondeur des verifications, mais il doit etre documente et non presume.");
     }
 
     if (delegation) {
-      push(extraDocs, "Mandat, delegation ou document justifiant les pouvoirs du signataire.");
-      push(controlPoints, "Verifier la chaine de pouvoir entre representant legal et signataire effectif.");
+      push(supportingDocs, "Mandat, delegation ou document justifiant les pouvoirs du signataire.");
+      push(controlChecks, "Verifier la chaine de pouvoir entre representant legal et signataire effectif.");
       push(reasoning, "Le dossier doit distinguer qui represente legalement l'entite et qui signe effectivement.");
       push(triggers, "pouvoirs a verifier");
     }
 
     if (foreignReg) {
-      push(extraDocs, "Preuve de consultation du registre etranger ou de la source equivalente.");
-      push(evidencePoints, "Conserver la date, la source et le resultat de la consultation du registre etranger.");
+      push(supportingDocs, "Preuve de consultation du registre etranger ou de la source equivalente.");
+      push(auditTrail, "Conserver la date, la source et le resultat de la consultation du registre etranger.");
       push(reasoning, "Lorsque le registre est etranger, la preuve de verification devient un element de robustesse du dossier.");
       push(triggers, "registre etranger");
     }
 
     if (isPep) {
-      push(extraDocs, "Justification du statut PPE, proche ou associe, et de son traitement.");
-      push(controlPoints, "Documenter les validations supplementaires prevues par votre cadre applicable.");
-      push(evidencePoints, "Conserver la decision d'entree ou de maintien en relation et sa justification.");
+      push(sanctionsItems, "Qualifier le statut PPE, proche ou associe, et documenter son traitement.");
+      push(sanctionsItems, "Documenter les validations supplementaires prevues par votre cadre applicable.");
+      push(auditTrail, "Conserver la decision d'entree ou de maintien en relation et sa justification.");
       push(reasoning, "Le statut PPE n'est pas une simple case : il modifie l'attente de validation, de justification et de conservation de la trace.");
       push(alerts, "PPE detectee : verifier les mesures et validations supplementaires prevues dans votre cadre applicable.");
       push(triggers, "PPE");
@@ -969,9 +1123,9 @@
     }
 
     if (sanctionsHit) {
-      push(extraDocs, "Elements permettant de qualifier le match et d'ecarter ou confirmer l'homonymie.");
-      push(controlPoints, "Appliquer la procedure d'escalade prevue si le controle sanctions fait partie de votre dispositif.");
-      push(evidencePoints, "Conserver l'alerte, son analyse et la decision prise.");
+      push(sanctionsItems, "Qualifier le match et rassembler les elements permettant d'ecarter ou confirmer l'homonymie.");
+      push(sanctionsItems, "Appliquer la procedure d'escalade prevue si le controle sanctions fait partie de votre dispositif.");
+      push(auditTrail, "Conserver l'alerte, son analyse et la decision prise.");
       push(reasoning, "Une alerte sanctions doit etre traitee comme un resultat a qualifier, non comme une simple anomalie documentaire.");
       push(alerts, "Alerte sanctions : qualifier le match et appliquer la procedure prevue.");
       push(triggers, "alerte sanctions");
@@ -979,16 +1133,17 @@
     }
 
     if (usExposure) {
-      push(extraDocs, "Trace d'analyse sur l'exposition US ou extra-territoriale utile au dossier.");
-      push(evidencePoints, "Conserver l'analyse contextuelle associee a cette exposition.");
+      push(relationItems, "Documenter l'exposition US / extra-territoriale et sa coherence avec la relation d'affaires.");
+      push(sanctionsItems, "Verifier si cette exposition appelle des controles complementaires dans votre dispositif.");
+      push(auditTrail, "Conserver l'analyse contextuelle associee a cette exposition.");
       push(reasoning, "L'exposition extra-territoriale ne change pas toujours la piece a demander, mais elle change souvent le niveau d'explication attendu.");
       push(triggers, "exposition extra-territoriale");
     }
 
     if (reviewMode) {
-      push(controlPoints, "Comparer les informations actuelles a la version precedente du dossier.");
-      push(controlPoints, "Justifier les ecarts et les mises a jour.");
-      push(evidencePoints, "Conserver la date de revue, le perimetre controle et les decisions de mise a jour.");
+      push(relationItems, "Comparer les informations actuelles a la version precedente du dossier.");
+      push(relationItems, "Justifier les ecarts et les mises a jour dans la connaissance de la relation.");
+      push(auditTrail, "Conserver la date de revue, le perimetre controle et les decisions de mise a jour.");
       push(reasoning, "En revue periodique, l'enjeu n'est pas de reconstituer un dossier neuf mais d'expliquer ce qui a change et ce qui a ete revalide.");
       push(triggers, "revue periodique");
     }
@@ -1004,7 +1159,8 @@
     }
 
     const profile = getSelectedLabel("clientType");
-    const executiveSummary = "Le dossier presente un profil " + level.toLowerCase() + " pour un client de type " + profile.toLowerCase() + ". La note propose un socle minimal de pieces, des complements eventuels et des points de controle justifies par la structure du client, le canal d'entree en relation et les facteurs de vigilance declares.";
+    const actionCount = identificationItems.length + relationItems.length + supportingDocs.length + controlChecks.length + sanctionsItems.length + auditTrail.length;
+    const executiveSummary = "Le dossier presente un profil " + level.toLowerCase() + " pour un client de type " + profile.toLowerCase() + ". La note structure les attentes autour de l'identification, de la connaissance de la relation, des pieces justificatives, des controles structurels, des verifications sanctions / gel des avoirs et des preuves a conserver.";
 
     document.getElementById("summaryText").textContent =
       "Organisation : " + getSelectedLabel("orgType") +
@@ -1015,7 +1171,7 @@
     document.getElementById("riskPill").className = "verdict " + levelClass;
     document.getElementById("kpiProfile").textContent = profile;
     document.getElementById("kpiTriggers").textContent = triggers.length;
-    document.getElementById("kpiDocs").textContent = coreDocs.length + extraDocs.length;
+    document.getElementById("kpiDocs").textContent = actionCount;
     document.getElementById("kpiEscalation").textContent = escalationCount;
     document.getElementById("executiveSummary").textContent = executiveSummary;
 
@@ -1029,10 +1185,12 @@
     });
 
     renderList("reasoningList", reasoning.length ? reasoning : ["Le dossier ne presente pas de facteur declare de vigilance supplementaire au-dela du socle de verification et de connaissance client."]);
-    renderList("coreDocs", coreDocs);
-    renderList("extraDocs", extraDocs.length ? extraDocs : ["Aucun complement specifique declenche par les parametres saisis."]);
-    renderList("controlPoints", controlPoints);
-    renderList("evidencePoints", evidencePoints);
+    renderList("identificationList", identificationItems);
+    renderList("relationList", relationItems);
+    renderList("supportingDocsList", supportingDocs);
+    renderList("controlChecksList", controlChecks.length ? controlChecks : ["Aucun controle structurel supplementaire declenche par les parametres saisis."]);
+    renderList("sanctionsList", sanctionsItems);
+    renderList("auditTrailList", auditTrail);
   }
 
   function copyResults() {
@@ -1041,10 +1199,12 @@
       "Niveau : " + document.getElementById("riskPill").innerText.trim(),
       "Resume executif : " + document.getElementById("executiveSummary").innerText.trim(),
       "Raisonnement : " + document.getElementById("reasoningList").innerText.trim(),
-      "Socle minimal : " + document.getElementById("coreDocs").innerText.trim(),
-      "Complements : " + document.getElementById("extraDocs").innerText.trim(),
-      "Controles : " + document.getElementById("controlPoints").innerText.trim(),
-      "Traces : " + document.getElementById("evidencePoints").innerText.trim()
+      "Identification : " + document.getElementById("identificationList").innerText.trim(),
+      "Connaissance relation : " + document.getElementById("relationList").innerText.trim(),
+      "Pieces justificatives : " + document.getElementById("supportingDocsList").innerText.trim(),
+      "Controles structurels : " + document.getElementById("controlChecksList").innerText.trim(),
+      "Sanctions et gel des avoirs : " + document.getElementById("sanctionsList").innerText.trim(),
+      "Audit trail : " + document.getElementById("auditTrailList").innerText.trim()
     ];
     navigator.clipboard.writeText(blocks.join("\n\n")).then(function() {
       const btn = document.getElementById("copyBtn");
@@ -1125,17 +1285,23 @@
   <h2>Raisonnement explicable</h2>
   <div class="box"><ul>${listHtmlFromNode("reasoningList")}</ul></div>
 
-  <h2>Socle minimal</h2>
-  <div class="box"><ul>${listHtmlFromNode("coreDocs")}</ul></div>
+  <h2>Identification</h2>
+  <div class="box"><ul>${listHtmlFromNode("identificationList")}</ul></div>
 
-  <h2>Complements et validations</h2>
-  <div class="box"><ul>${listHtmlFromNode("extraDocs")}</ul></div>
+  <h2>Connaissance de la relation</h2>
+  <div class="box"><ul>${listHtmlFromNode("relationList")}</ul></div>
 
-  <h2>Points de controle</h2>
-  <div class="box"><ul>${listHtmlFromNode("controlPoints")}</ul></div>
+  <h2>Pieces justificatives</h2>
+  <div class="box"><ul>${listHtmlFromNode("supportingDocsList")}</ul></div>
 
-  <h2>Traces a conserver</h2>
-  <div class="box"><ul>${listHtmlFromNode("evidencePoints")}</ul></div>
+  <h2>Controles structure, pouvoirs & beneficiaire effectif</h2>
+  <div class="box"><ul>${listHtmlFromNode("controlChecksList")}</ul></div>
+
+  <h2>Sanctions & gel des avoirs</h2>
+  <div class="box"><ul>${listHtmlFromNode("sanctionsList")}</ul></div>
+
+  <h2>Audit trail</h2>
+  <div class="box"><ul>${listHtmlFromNode("auditTrailList")}</ul></div>
 </body>
 </html>`;
     exportWindow.document.open();
